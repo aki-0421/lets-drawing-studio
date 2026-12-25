@@ -1,0 +1,1144 @@
+{
+ "defaultInk": "real_g_pen",
+ "roles": [
+  "outline",
+  "form",
+  "detail",
+  "accent"
+ ],
+ "inkStyles": {
+  "delicate": [
+   2.7,
+   2.3,
+   1.6,
+   3.0
+  ],
+  "anime": [
+   3.8,
+   3.2,
+   2.4,
+   4.2
+  ],
+  "comic": [
+   5.6,
+   4.0,
+   2.4,
+   6.4
+  ],
+  "pop": [
+   8.0,
+   5.6,
+   4.0,
+   8.0
+  ],
+  "uniform": [
+   3.2,
+   3.2,
+   3.2,
+   3.2
+  ]
+ },
+ "modes": [
+  "normal",
+  "multiply",
+  "screen",
+  "overlay",
+  "soft_light",
+  "hard_light",
+  "darken",
+  "lighten",
+  "color_dodge",
+  "color_burn",
+  "difference",
+  "exclusion",
+  "hue",
+  "saturation",
+  "color",
+  "luminosity",
+  "linear_burn",
+  "linear_dodge",
+  "darker_color",
+  "lighter_color",
+  "vivid_light",
+  "linear_light",
+  "pin_light",
+  "hard_mix",
+  "subtract",
+  "divide"
+ ],
+ "brushes": {
+  "round": {
+   "family": "Ink",
+   "label": "丸ブラシ",
+   "use": "均一な輪郭、ベタの補修",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "g_pen": {
+   "family": "Ink",
+   "label": "Gペン",
+   "use": "顔や体の外形、漫画の主線",
+   "profile": [
+    0.22,
+    0.76,
+    1,
+    0.55,
+    0.09
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 0.92,
+   "angle": 35,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "real_g_pen": {
+   "family": "Ink",
+   "label": "ざらつきGペン",
+   "use": "強弱と紙目を残す主線",
+   "profile": [
+    0.16,
+    0.6,
+    1,
+    0.81,
+    0.39,
+    0.06
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0.28,
+   "tooth": 1,
+   "ratio": 0.88,
+   "angle": 38,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-028"
+  },
+  "maru_pen": {
+   "family": "Ink",
+   "label": "丸ペン",
+   "use": "細い毛先、下まつげ、細密線",
+   "profile": [
+    0.12,
+    0.43,
+    0.63,
+    0.53,
+    0.28,
+    0.02
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "kabura_pen": {
+   "family": "Ink",
+   "label": "カブラペン",
+   "use": "抑揚を抑えた頬や衣服の輪郭",
+   "profile": [
+    0.66,
+    0.92,
+    1,
+    0.94,
+    0.62
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 0.84,
+   "angle": -28,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "fineliner": {
+   "family": "Ink",
+   "label": "ミリペン",
+   "use": "定幅の縫い目、建物、金具",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "butt"
+  },
+  "ballpoint": {
+   "family": "Ink",
+   "label": "ボールペン",
+   "use": "薄い走り書き、細かいハッチング",
+   "profile": [
+    0.68,
+    0.83,
+    0.76,
+    0.9,
+    0.74
+   ],
+   "flow": 0.88,
+   "softness": 0,
+   "grain": 0.32,
+   "tooth": 0.8,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-032"
+  },
+  "brush_pen": {
+   "family": "Ink",
+   "label": "筆ペン",
+   "use": "まつげの根元、勢いのある払い",
+   "profile": [
+    0.48,
+    0.93,
+    1,
+    0.72,
+    0.32,
+    0.02
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 0.76,
+   "angle": -49,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "mechanical_pencil": {
+   "family": "Pencil",
+   "label": "シャープペンシル",
+   "use": "精密な下描き、細い内線",
+   "profile": [
+    0.64,
+    0.8,
+    0.84,
+    0.78,
+    0.57
+   ],
+   "flow": 0.87,
+   "softness": 0,
+   "grain": 0.42,
+   "tooth": 0.75,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-042"
+  },
+  "hard_pencil": {
+   "family": "Pencil",
+   "label": "硬質鉛筆",
+   "use": "補助線、薄いしわ",
+   "profile": [
+    0.38,
+    0.72,
+    0.82,
+    0.66,
+    0.25
+   ],
+   "flow": 0.65,
+   "softness": 0.045,
+   "grain": 0.63,
+   "tooth": 0.85,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-063"
+  },
+  "pencil": {
+   "family": "Pencil",
+   "label": "鉛筆",
+   "use": "紙の目が見える線画、髪",
+   "profile": [
+    0.4,
+    0.72,
+    0.92,
+    0.84,
+    1,
+    0.62,
+    0.3
+   ],
+   "flow": 0.96,
+   "softness": 0.065,
+   "grain": 0.72,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-072"
+  },
+  "soft_pencil": {
+   "family": "Pencil",
+   "label": "濃い鉛筆",
+   "use": "濃い輪郭、目元、重なり",
+   "profile": [
+    0.48,
+    0.9,
+    1,
+    0.94,
+    0.68,
+    0.19
+   ],
+   "flow": 1,
+   "softness": 0.095,
+   "grain": 0.54,
+   "tooth": 1.25,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-054"
+  },
+  "sketch_pencil": {
+   "family": "Pencil",
+   "label": "ラフ鉛筆",
+   "use": "かすれた速い線、布の折れ",
+   "profile": [
+    0.2,
+    0.71,
+    0.63,
+    1,
+    0.58,
+    0.3,
+    0.07
+   ],
+   "flow": 1,
+   "softness": 0.085,
+   "grain": 0.97,
+   "tooth": 1.45,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-097"
+  },
+  "side_pencil": {
+   "family": "Pencil",
+   "label": "寝かせた鉛筆",
+   "use": "広い影、頬の面",
+   "profile": [
+    0.63,
+    1,
+    0.98,
+    0.82,
+    0.52
+   ],
+   "flow": 0.73,
+   "softness": 0.08,
+   "grain": 0.87,
+   "tooth": 1.4,
+   "ratio": 0.32,
+   "angle": -50,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-087"
+  },
+  "colored_pencil": {
+   "family": "Pencil",
+   "label": "色鉛筆",
+   "use": "血色、毛先、重色",
+   "profile": [
+    0.16,
+    0.71,
+    1,
+    0.93,
+    0.54,
+    0.04
+   ],
+   "flow": 0.8,
+   "softness": 0.07,
+   "grain": 0.76,
+   "tooth": 1.15,
+   "ratio": 0.72,
+   "angle": 63,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-076"
+  },
+  "charcoal": {
+   "family": "Pencil",
+   "label": "木炭",
+   "use": "暗部の量感、太いラフ",
+   "profile": [
+    0.4,
+    0.72,
+    0.92,
+    0.84,
+    1,
+    0.62,
+    0.3
+   ],
+   "flow": 1,
+   "softness": 0.115,
+   "grain": 0.94,
+   "tooth": 2.4,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-094"
+  },
+  "charcoal_block": {
+   "family": "Dry",
+   "label": "角木炭",
+   "use": "大きな明暗の分割",
+   "profile": [
+    0.63,
+    1,
+    0.98,
+    0.82,
+    0.52
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0.83,
+   "tooth": 3.7,
+   "ratio": 0.42,
+   "angle": 65,
+   "tracks": [],
+   "pattern": "",
+   "cap": "flat",
+   "tile": "paper-083"
+  },
+  "conte": {
+   "family": "Dry",
+   "label": "コンテ",
+   "use": "角を生かす素描",
+   "profile": [
+    0.47,
+    0.84,
+    1,
+    0.76,
+    0.43
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0.57,
+   "tooth": 1.65,
+   "ratio": 0.69,
+   "angle": 45,
+   "tracks": [],
+   "pattern": "",
+   "cap": "flat",
+   "tile": "paper-057"
+  },
+  "chalk": {
+   "family": "Dry",
+   "label": "チョーク",
+   "use": "粉っぽい白線、明色の擦れ",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 1,
+   "tooth": 2.1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "butt",
+   "tile": "paper-100"
+  },
+  "pastel": {
+   "family": "Dry",
+   "label": "ソフトパステル",
+   "use": "頬や布に淡い色を差す",
+   "profile": [
+    0.63,
+    1,
+    0.98,
+    0.82,
+    0.52
+   ],
+   "flow": 0.78,
+   "softness": 0.18,
+   "grain": 0.7,
+   "tooth": 2.6,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-070"
+  },
+  "oil_pastel": {
+   "family": "Dry",
+   "label": "オイルパステル",
+   "use": "不透明な粗い色面",
+   "profile": [
+    0.8,
+    0.98,
+    1,
+    0.95,
+    0.74
+   ],
+   "flow": 1,
+   "softness": 0.025,
+   "grain": 0.37,
+   "tooth": 2.7,
+   "ratio": 0.79,
+   "angle": -63,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-037"
+  },
+  "crayon": {
+   "family": "Dry",
+   "label": "クレヨン",
+   "use": "素朴な輪郭、絵本の色面",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 0.86,
+   "tooth": 2,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "wax",
+   "cap": "round",
+   "tile": "wax-086"
+  },
+  "dry_ink": {
+   "family": "Dry",
+   "label": "かすれペン",
+   "use": "掠れを交えた漫画線",
+   "profile": [
+    0.48,
+    0.93,
+    1,
+    0.72,
+    0.32,
+    0.02
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0.81,
+   "tooth": 1.3,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "wax",
+   "cap": "round",
+   "tile": "wax-081"
+  },
+  "dry_brush": {
+   "family": "Dry",
+   "label": "ドライブラシ",
+   "use": "繊維の擦れ、毛先",
+   "profile": [
+    0.16,
+    0.71,
+    1,
+    0.93,
+    0.54,
+    0.04
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0.82,
+   "tooth": 1.8,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [
+    [
+     -0.98,
+     -0.91
+    ],
+    [
+     -0.86,
+     -0.83
+    ],
+    [
+     -0.71,
+     -0.52
+    ],
+    [
+     -0.48,
+     -0.42
+    ],
+    [
+     -0.36,
+     0.02
+    ],
+    [
+     0.15,
+     0.29
+    ],
+    [
+     0.34,
+     0.41
+    ],
+    [
+     0.56,
+     0.63
+    ],
+    [
+     0.78,
+     0.89
+    ],
+    [
+     0.95,
+     1
+    ]
+   ],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-082"
+  },
+  "fountain_pen": {
+   "family": "Pen",
+   "label": "万年筆",
+   "use": "向きで太さが変わる細線",
+   "profile": [
+    0.54,
+    0.89,
+    0.94,
+    0.79,
+    0.38
+   ],
+   "flow": 0.93,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 0.52,
+   "angle": -32,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "gel_pen": {
+   "family": "Pen",
+   "label": "ゲルペン",
+   "use": "両端にインクを残す短い照り",
+   "profile": [
+    0.98,
+    0.76,
+    0.72,
+    0.75,
+    1
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "felt_tip": {
+   "family": "Pen",
+   "label": "サインペン",
+   "use": "丸い端の太い輪郭",
+   "profile": null,
+   "flow": 0.97,
+   "softness": 0.062,
+   "grain": 0.12,
+   "tooth": 1.4,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-012"
+  },
+  "marker": {
+   "family": "Pen",
+   "label": "丸芯マーカー",
+   "use": "重ねて色を深める面",
+   "profile": null,
+   "flow": 0.52,
+   "softness": 0.035,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "chisel_marker": {
+   "family": "Pen",
+   "label": "角芯マーカー",
+   "use": "服の折れ、直線的な着彩",
+   "profile": null,
+   "flow": 0.68,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 0.36,
+   "angle": 57,
+   "tracks": [],
+   "pattern": "",
+   "cap": "flat"
+  },
+  "highlighter": {
+   "family": "Pen",
+   "label": "蛍光マーカー",
+   "use": "下の色を残す広い明色",
+   "profile": null,
+   "flow": 0.31,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 0.24,
+   "angle": 78,
+   "tracks": [],
+   "pattern": "",
+   "cap": "flat"
+  },
+  "calligraphy": {
+   "family": "Pen",
+   "label": "平ペン",
+   "use": "方向で太細をつける飾り線",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 0.16,
+   "angle": -42,
+   "tracks": [],
+   "pattern": "",
+   "cap": "flat"
+  },
+  "pixel": {
+   "family": "Pen",
+   "label": "ドットペン",
+   "use": "アンチエイリアスなしのピクセル線",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "pixel"
+  },
+  "sumi": {
+   "family": "Paint",
+   "label": "墨筆",
+   "use": "墨の入りと長い払い",
+   "profile": [
+    0.28,
+    1,
+    0.89,
+    0.61,
+    0.43,
+    0.18,
+    0.01
+   ],
+   "flow": 1,
+   "softness": 0.042,
+   "grain": 0.18,
+   "tooth": 1,
+   "ratio": 0.81,
+   "angle": 48,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-018"
+  },
+  "flat_brush": {
+   "family": "Paint",
+   "label": "平筆",
+   "use": "一筆で置くセル影、布の折れ",
+   "profile": [
+    0.63,
+    1,
+    0.98,
+    0.82,
+    0.52
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 0.55,
+   "angle": 72,
+   "tracks": [],
+   "pattern": "",
+   "cap": "flat"
+  },
+  "bristle": {
+   "family": "Paint",
+   "label": "毛筆",
+   "use": "毛束、木目、織り目",
+   "profile": [
+    0.48,
+    0.93,
+    1,
+    0.72,
+    0.32,
+    0.02
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [
+    [
+     -1,
+     -0.93
+    ],
+    [
+     -0.82,
+     -0.63
+    ],
+    [
+     -0.58,
+     -0.23
+    ],
+    [
+     -0.19,
+     0.37
+    ],
+    [
+     0.41,
+     0.73
+    ],
+    [
+     0.78,
+     0.83
+    ],
+    [
+     0.91,
+     0.98
+    ]
+   ],
+   "pattern": "",
+   "cap": "round"
+  },
+  "oil": {
+   "family": "Paint",
+   "label": "油彩風",
+   "use": "筆筋を残す厚い面",
+   "profile": [
+    0.63,
+    1,
+    0.98,
+    0.82,
+    0.52
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0.2,
+   "tooth": 2,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [
+    [
+     -1,
+     -0.84
+    ],
+    [
+     -0.78,
+     0.23
+    ],
+    [
+     0.26,
+     0.72
+    ],
+    [
+     0.8,
+     0.98
+    ]
+   ],
+   "pattern": "",
+   "cap": "round",
+   "tile": "paper-020"
+  },
+  "gouache": {
+   "family": "Paint",
+   "label": "ガッシュ",
+   "use": "紙目を残す不透明な塗り",
+   "profile": [
+    0.63,
+    1,
+    0.98,
+    0.82,
+    0.52
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0.24,
+   "tooth": 2.3,
+   "ratio": 0.73,
+   "angle": 62,
+   "tracks": [],
+   "pattern": "",
+   "cap": "flat",
+   "tile": "paper-024"
+  },
+  "watercolor": {
+   "family": "Paint",
+   "label": "透明水彩風",
+   "use": "顔料のむらを残す薄い重色",
+   "profile": [
+    0.4,
+    0.72,
+    0.92,
+    0.84,
+    1,
+    0.62,
+    0.3
+   ],
+   "flow": 0.58,
+   "softness": 0.075,
+   "grain": 0.68,
+   "tooth": 1.6,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "wash",
+   "cap": "round",
+   "tile": "wash-068"
+  },
+  "wash": {
+   "family": "Paint",
+   "label": "薄墨",
+   "use": "広い一段の淡い陰",
+   "profile": [
+    0.63,
+    1,
+    0.98,
+    0.82,
+    0.52
+   ],
+   "flow": 0.36,
+   "softness": 0.14,
+   "grain": 0.51,
+   "tooth": 3.1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "wash",
+   "cap": "round",
+   "tile": "wash-051"
+  },
+  "soft_round": {
+   "family": "Paint",
+   "label": "ソフト丸筆",
+   "use": "境目の柔らかい短い加筆",
+   "profile": null,
+   "flow": 0.93,
+   "softness": 0.165,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "airbrush": {
+   "family": "Effects",
+   "label": "エアブラシ",
+   "use": "狭い血色、柔らかな光",
+   "profile": null,
+   "flow": 0.57,
+   "softness": 0.36,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "",
+   "cap": "round"
+  },
+  "spray": {
+   "family": "Effects",
+   "label": "スプレー",
+   "use": "飛沫、まばらな粒子",
+   "profile": null,
+   "flow": 1,
+   "softness": 0.22,
+   "grain": 1,
+   "tooth": 1.35,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "spray",
+   "cap": "round",
+   "tile": "spray-100"
+  },
+  "stipple": {
+   "family": "Effects",
+   "label": "点描",
+   "use": "不規則な点による陰",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 1,
+   "tooth": 2.1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "stipple",
+   "cap": "round",
+   "tile": "stipple-100"
+  },
+  "halftone": {
+   "family": "Effects",
+   "label": "網点",
+   "use": "漫画調の面や髪の影",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [],
+   "pattern": "dots",
+   "cap": "round",
+   "tile": "dots-000"
+  },
+  "hatching": {
+   "family": "Effects",
+   "label": "斜線",
+   "use": "頬、布の平行な陰",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": -52,
+   "tracks": [],
+   "pattern": "hatch",
+   "cap": "round",
+   "tile": "hatch-000"
+  },
+  "crosshatch": {
+   "family": "Effects",
+   "label": "交差斜線",
+   "use": "密度を上げたい暗部",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": -40,
+   "tracks": [],
+   "pattern": "cross",
+   "cap": "round",
+   "tile": "cross-000"
+  },
+  "double_line": {
+   "family": "Effects",
+   "label": "二重線",
+   "use": "平行な飾り、パイピング",
+   "profile": null,
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [
+    [
+     -1,
+     -0.62
+    ],
+    [
+     0.62,
+     1
+    ]
+   ],
+   "pattern": "",
+   "cap": "round"
+  },
+  "rake": {
+   "family": "Effects",
+   "label": "くし筆",
+   "use": "髪やファーの細い束",
+   "profile": [
+    0.16,
+    0.71,
+    1,
+    0.93,
+    0.54,
+    0.04
+   ],
+   "flow": 1,
+   "softness": 0,
+   "grain": 0,
+   "tooth": 1,
+   "ratio": 1,
+   "angle": 0,
+   "tracks": [
+    [
+     -0.8125,
+     -0.6875
+    ],
+    [
+     -0.5625,
+     -0.4375
+    ],
+    [
+     -0.3125,
+     -0.1875
+    ],
+    [
+     -0.0625,
+     0.0625
+    ],
+    [
+     0.1875,
+     0.3125
+    ],
+    [
+     0.4375,
+     0.5625
+    ],
+    [
+     0.6875,
+     0.8125
+    ]
+   ],
+   "pattern": "",
+   "cap": "round"
+  }
+ }
+}
