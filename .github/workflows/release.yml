@@ -23,7 +23,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Mac, os: macos-15 }
+          # The package runs on both kinds of Mac. The other kind is part of the CI, and often busy.
+          - { name: Mac, os: macos-15-intel }
           - { name: Windows, os: windows-2025 }
           # An older system keeps the packages usable on more distributions.
           - { name: Linux, os: ubuntu-22.04 }
