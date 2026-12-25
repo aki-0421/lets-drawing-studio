@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lets Drawing Studio",
+  "version": "../package.json",
+  "identifier": "dev.letsdrawing.studio",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Let's Drawing Studio",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 600,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 18,
+          "y": 22
+        },
+        "theme": "Dark",
+        "backgroundColor": "#2b2c30"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "GraphicsAndDesign",
+    "publisher": "aki-0421",
+    "copyright": "© 2026 aki-0421",
+    "license": "MPL-2.0",
+    "homepage": "https://aki-0421.github.io/lets-drawing-studio/",
+    "shortDescription": "AI の描き手と、一筆ずつイラストを描くアプリ",
+    "longDescription": "Claude や Codex といっしょに、ラフから線画、塗り、仕上げまで一筆ずつイラストを描くアプリです。手描きと赤ペンの指示に対応し、レイヤー付き PSD とタイムラプスを書き出せます。",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../engine/*.py": "engine/",
+      "../skills/lets-drawing/": "skill/lets-drawing/",
+      "../samples/demo/history.json": "samples/demo/history.json",
+      "../LICENSE": "LICENSE",
+      "../THIRD_PARTY_LICENSES.txt": "THIRD_PARTY_LICENSES.txt"
+    },
+    "linux": {
+      "deb": {
+        "recommends": ["bubblewrap", "socat"]
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "signingIdentity": "-"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "icons/installer.bmp",
+        "installMode": "currentUser",
+        "languages": [
+          "Japanese",
+          "English"
+        ]
+      }
+    }
+  }
+}
