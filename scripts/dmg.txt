@@ -1,0 +1,2 @@
+dmgbuild==2.0.0
+skia-python==144.1
