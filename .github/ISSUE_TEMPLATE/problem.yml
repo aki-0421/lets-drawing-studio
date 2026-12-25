@@ -1,0 +1,28 @@
+name: 困ったこと・不具合
+description: うまく動かないとき、わかりにくいときに使ってください
+body:
+  - type: markdown
+    attributes:
+      value: 先に[困ったとき](https://aki-0421.github.io/lets-drawing-studio/help.html)を見ると、すぐ直ることがあります。ここに書いた内容は、だれでも読めます。
+  - type: dropdown
+    id: computer
+    attributes:
+      label: お使いのパソコン
+      options:
+        - Mac
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 何をしたときに、どうなりましたか
+      description: 画面の写真や、出てきた文章があると助かります。写真はここへドラッグすると貼れます。
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: アプリのバージョン
+      description: アプリの「設定」の「そのほか」の下に出ます。わからなければ空のままでかまいません。
