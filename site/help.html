@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>困ったとき - Let's Drawing Studio</title>
+<meta name="description" content="Let's Drawing Studio が開かない、AI が動かないときの直し方です。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d1e21">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wide">
+  <a class="name" href="./"><img src="icon.png" width="32" height="32" alt="">Let's Drawing Studio</a>
+  <nav><a href="./#start">はじめかた</a><a href="./#questions">よくある質問</a></nav>
+</header>
+
+<main class="wide text">
+  <h1>困ったとき</h1>
+
+  <h2>アプリが開かない</h2>
+  <h3 id="mac">Mac で「開いていません」と出る</h3>
+  <ol>
+    <li>出てきた画面で「<b>完了</b>」を押します。「ゴミ箱に入れる」は押さないでください。</li>
+    <li>アップルメニューから「システム設定」、「プライバシーとセキュリティ」の順に開きます。</li>
+    <li>下のほうにある「<b>このまま開く</b>」を押します。もう一度たずねられたら、同じように「このまま開く」を押して、Mac のパスワードを入れます。</li>
+  </ol>
+  <p>「このまま開く」は、アプリを開こうとしてから約1時間だけ表示されます。見つからないときは、もう一度アプリを開いてから見てください。会社や学校の Mac では、管理者がこの操作を止めていることがあります。</p>
+
+  <h3 id="windows">Windows で「WindowsによってPCが保護されました」と出る</h3>
+  <p>「<b>詳細情報</b>」を押すと「<b>実行</b>」が現れます。</p>
+  <p>Edge がダウンロードを止めたときは、ダウンロードの一覧で「…」から「保存」を選び、「詳細表示」を開いて「保持する」を押します。</p>
+
+  <h3 id="linux">Linux で画面が真っ白になる</h3>
+  <p>ターミナルで次のように起動してみてください。NVIDIA のドライバーを使っているときは、アプリが自動で合う設定を選びます。</p>
+  <pre>WEBKIT_DISABLE_DMABUF_RENDERER=1 lets-drawing-studio</pre>
+
+  <h2>AI に描いてもらえない</h2>
+  <h3>「このパソコンに見つかりません」と出る</h3>
+  <p>となりの「インストール」を押すと、公式の配布元から入ります。数分かかることがあります。会社のネットワークなどでうまくいかないときは、公式の手順で入れてから「もう一度確かめる」を押してください。</p>
+  <ul>
+    <li><a href="https://code.claude.com/docs/ja/setup">Claude の手順</a></li>
+    <li><a href="https://learn.chatgpt.com/docs/codex/cli">Codex の手順</a></li>
+  </ul>
+
+  <h3>「ログイン」を押すと黒い画面が開く</h3>
+  <p>ログインのための画面なので、そのまま待ってください。ブラウザが開いたら、Claude や ChatGPT のアカウントでログインします。終わると、アプリの表示は自動で変わります。</p>
+  <p>Claude は有料プランだけで使えます。ChatGPT の無料プランでは、ラフの画像をつくれません。</p>
+
+  <h3>「今日はここまでのようです」と出る</h3>
+  <p>お使いのプランの使用量の上限です。時間をおいて「続きを描いてもらう」を押すと、止まった所から再開します。</p>
+
+  <h3>Linux で、描き手がすぐに止まる</h3>
+  <p>Claude が安全に動くための部品が足りないことがあります。次を実行してから、もう一度頼んでください。</p>
+  <pre>sudo apt install bubblewrap socat</pre>
+  <p>Ubuntu 24.04 以降でまだ止まるときは、<a href="https://code.claude.com/docs/en/sandbox-troubleshooting">Claude Code の案内</a>にそって設定を足してください。</p>
+
+  <h2>絵を別のパソコンへ移したい</h2>
+  <p>絵は「ピクチャ」の「Lets Drawing」に、一枚ごとのフォルダで入っています。別のパソコンの同じ場所へ、フォルダごとコピーしてください。</p>
+
+  <h2>それでも直らない</h2>
+  <p><a href="https://github.com/aki-0421/lets-drawing-studio/issues/new/choose">GitHub の Issues</a> で知らせてください（GitHub のアカウントが要ります）。パソコンの種類、アプリのバージョン、出てきた文章があると、原因を探しやすくなります。バージョンは、アプリの「設定」の「そのほか」の下に出ます。</p>
+</main>
+
+<footer class="wide">
+  <p>ソースコードを公開しているアプリです（MPL-2.0）。</p>
+  <nav><a href="https://github.com/aki-0421/lets-drawing-studio">ソースコード</a><a href="https://github.com/aki-0421/lets-drawing-studio/releases">すべてのバージョン</a></nav>
+</footer>
+</body>
+</html>

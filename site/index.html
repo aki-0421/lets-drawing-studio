@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's Drawing Studio</title>
+<meta name="description" content="AI の描き手と、一枚の絵を一筆ずつ描くアプリです。Mac、Windows、Linux で使えます。">
+<meta property="og:title" content="Let's Drawing Studio">
+<meta property="og:description" content="AI の描き手と、一枚の絵を一筆ずつ描くアプリです。Mac、Windows、Linux で使えます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aki-0421.github.io/lets-drawing-studio/">
+<meta property="og:image" content="https://aki-0421.github.io/lets-drawing-studio/studio.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d1e21">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wide">
+  <a class="name" href="./"><img src="icon.png" width="32" height="32" alt="">Let's Drawing Studio</a>
+  <nav><a href="#start">はじめかた</a><a href="#questions">よくある質問</a><a href="help.html">困ったとき</a></nav>
+</header>
+
+<main>
+  <section class="wide hero">
+    <div>
+      <h1>AI の描き手と、一枚の絵を描くアプリ</h1>
+      <p class="lead">描きたいものを言葉で伝えると、AI がラフを3案つくり、線画、塗り、仕上げまで一筆ずつ描いていきます。気になる所は赤ペンで伝えられ、自分のペンで描き足すこともできます。</p>
+      <!-- Without JavaScript all of them are offered. -->
+      <div id="downloads">
+        <p data-os="mac"><a class="download" href="https://github.com/aki-0421/lets-drawing-studio/releases/latest/download/Lets-Drawing-Studio-Mac.dmg">Mac 版をダウンロード</a><small>無料・macOS 14 以降・Apple シリコンと Intel の両方</small></p>
+        <p data-os="windows"><a class="download" href="https://github.com/aki-0421/lets-drawing-studio/releases/latest/download/Lets-Drawing-Studio-Windows.exe">Windows 版をダウンロード</a><small>無料・Windows 10 / 11（64ビット）</small></p>
+        <p data-os="linux"><a class="download" href="https://github.com/aki-0421/lets-drawing-studio/releases/latest/download/Lets-Drawing-Studio-Linux.deb">Linux 版をダウンロード</a><small>無料・Ubuntu、Debian（64ビット）。ほかの Linux は <a href="https://github.com/aki-0421/lets-drawing-studio/releases/latest/download/Lets-Drawing-Studio-Linux.AppImage">AppImage</a></small></p>
+        <p id="phone" hidden>パソコン用のアプリです。Mac、Windows、Linux のパソコンでこのページを開いてください。</p>
+        <p id="others" hidden><span>ほかのパソコン:</span>
+          <button type="button" data-choose="mac">Mac</button>
+          <button type="button" data-choose="windows">Windows</button>
+          <button type="button" data-choose="linux">Linux</button>
+        </p>
+      </div>
+    </div>
+    <figure>
+      <video src="drawing.mp4" poster="drawing.jpg" width="900" height="720" muted loop playsinline controls preload="metadata" aria-label="見本の絵が、線画から仕上げまで一筆ずつできていく様子"></video>
+      <figcaption>見本の絵ができるまで。レイヤーと描いた順番も、そのまま残ります。</figcaption>
+    </figure>
+  </section>
+
+  <section class="wide" id="start">
+    <h2>はじめかた</h2>
+    <div class="steps">
+      <article>
+        <h3><span>1</span>ダウンロードして開く</h3>
+        <div data-os="mac">
+          <h4>Mac</h4>
+          <ol>
+            <li>ダウンロードしたファイルを開き、左のアイコンを右の「アプリケーション」へドラッグします。</li>
+            <li>「アプリケーション」から Lets Drawing Studio を開きます。「開いていません」と出たら「<b>完了</b>」を押します。</li>
+            <li>アップルメニューから「システム設定」、「プライバシーとセキュリティ」の順に開き、下のほうにある「<b>このまま開く</b>」を押します。もう一度たずねられたら、同じように「このまま開く」を押して、Mac のパスワードを入れます。</li>
+          </ol>
+          <p class="note">この確認は最初の一回だけです。Apple の審査を通していないアプリに、必ず表示されます。</p>
+        </div>
+        <div data-os="windows">
+          <h4>Windows</h4>
+          <ol>
+            <li>ダウンロードしたファイルを開きます。</li>
+            <li>「WindowsによってPCが保護されました」と出たら、「<b>詳細情報</b>」、「<b>実行</b>」の順に押します。</li>
+            <li>画面の案内にそって進めると、インストールが終わります。</li>
+          </ol>
+          <p class="note">この確認は、Microsoft に登録していないアプリに表示されます。Edge がダウンロードを止めたときは、一覧の「…」から「保存」を選び、「詳細表示」を開いて「保持する」を押してください。</p>
+        </div>
+        <div data-os="linux">
+          <h4>Linux</h4>
+          <ol>
+            <li>Ubuntu や Debian では、ダウンロードした .deb を「アプリのインストール」で開き、インストールします。</li>
+            <li>そのほかの Linux では、.AppImage のプロパティで「プログラムとして実行可能」をオンにしてから、ダブルクリックします。</li>
+          </ol>
+          <p class="note">画面が真っ白なときは<a href="help.html#linux">困ったとき</a>を見てください。</p>
+        </div>
+      </article>
+      <article>
+        <h3><span>2</span>まず、見本と手描きで試す</h3>
+        <p>ここまでは、アカウントも AI も要りません。</p>
+        <ul>
+          <li>最初の画面は「はじめる」で閉じ、「見本を開く」を押します。一枚の絵が、一筆ずつできていく様子を見られます。</li>
+          <li>ペンを選んで、見本に描き足してみてください。レイヤーや色も変えられます。</li>
+        </ul>
+      </article>
+      <article>
+        <h3><span>3</span>AI に描いてもらう</h3>
+        <p>Claude か ChatGPT の<b>有料プラン</b>を使います。どちらか片方でも始められます。</p>
+        <ul>
+          <li>「新しい絵を描く」を開きます。足りないものがあれば、画面に出る「インストール」や「ログイン」を押して準備します。</li>
+          <li>描きたいものを書いて「ラフを3案つくる」を押します。例:「マグカップを両手で持つ、ショートヘアの女の子」</li>
+          <li>気に入った案を選ぶと、清書が始まります。完成まで30分以上かかるので、ほかのことをして待っていてもかまいません。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="wide">
+    <h2>できること</h2>
+    <img class="shot" src="studio.png" width="1600" height="1000" loading="lazy" alt="スタジオの画面。左に道具、中央に描いている途中の絵、右に描き手とのやりとりとレイヤーが並ぶ">
+    <dl>
+      <div><dt>描いている手もとが見える</dt><dd>描き手が線を引くたびに、キャンバスに現れます。前の手順に戻って見直すこともできます。</dd></div>
+      <div><dt>赤ペンで直しを伝える</dt><dd>直したい所を丸で囲んで、ひとこと添えるだけです。描いている途中でも伝えられます。</dd></div>
+      <div><dt>自分でも描ける</dt><dd>筆圧に対応したペン、消しゴム、塗りつぶしがあります。描いた線は、AI が描き直しても残ります。</dd></div>
+      <div><dt>作品として書き出せる</dt><dd>PNG、レイヤー付きの PSD、できるまでを見せるタイムラプス動画を書き出せます。</dd></div>
+    </dl>
+  </section>
+
+  <section class="wide" id="questions">
+    <h2>よくある質問</h2>
+    <details><summary>お金はかかりますか</summary><p>アプリは無料です。AI に描いてもらうときは、お使いの Claude や ChatGPT のプランの使用量を使います。一枚を描くのに多くのやりとりをするので、使用量の上限に届くことがあります。そのときは、上限が戻ってから続きを描けます。</p></details>
+    <details><summary>Claude と ChatGPT の、どちらを用意すればよいですか</summary><p>一つだけなら、どちらでもかまいません。おすすめは両方を使う組み合わせで、ChatGPT（Codex）がラフをつくり、Claude が絵を描きます。Claude だけのときは、ラフも Claude が描きます。</p></details>
+    <details><summary>絵はどこに保存されますか</summary><p>お使いのパソコンの「ピクチャ」にある「Lets Drawing」フォルダです。描いているあいだは自動で保存されます。場所は「設定」で変えられます。</p></details>
+    <details><summary>絵や書いた内容は、どこかに送られますか</summary><p>AI に描いてもらうときだけ、指示、渡した資料、描いている途中の絵が、選んだ AI のサービスに送られます。このアプリの作者に送られるものはありません。</p></details>
+    <details><summary>アプリを消すには</summary><p>Mac では「アプリケーション」の Lets Drawing Studio をゴミ箱に入れます。Windows では「設定」の「アプリ」からアンインストールします。描いた絵は「ピクチャ」に残ります。</p></details>
+    <details><summary>うまく動きません</summary><p><a href="help.html">困ったとき</a>に、よくある問題と直し方をまとめています。</p></details>
+  </section>
+</main>
+
+<footer class="wide">
+  <p>ソースコードを公開しているアプリです（MPL-2.0）。</p>
+  <nav><a href="https://github.com/aki-0421/lets-drawing-studio">ソースコード</a><a href="https://github.com/aki-0421/lets-drawing-studio/releases">すべてのバージョン</a></nav>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>
