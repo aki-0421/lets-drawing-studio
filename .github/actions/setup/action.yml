@@ -1,0 +1,35 @@
+name: Set up the tools
+description: Installs Node.js, pnpm, uv, what Rust needs, and the packages of the project.
+
+inputs:
+  rust:
+    description: Prepare for building the app itself, not only its page.
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 26
+        cache: pnpm
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        cache-dependency-glob: "**/requirements.txt"
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    - if: inputs.rust == 'true' && runner.os == 'Linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          file fonts-noto-cjk imagemagick libayatana-appindicator3-dev librsvg2-dev libssl-dev \
+          libwebkit2gtk-4.1-dev libxdo-dev patchelf xdg-utils xvfb
+      shell: bash
+    - if: inputs.rust == 'true'
+      run: rustup toolchain install stable --profile minimal --component clippy --no-self-update
+      shell: bash
+    - if: inputs.rust == 'true'
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        workspaces: src-tauri

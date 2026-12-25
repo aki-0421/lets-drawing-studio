@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    # A branch called try/… runs the checks without a pull request.
+    branches: [develop, "try/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  page:
+    name: Documents, types and drawing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: dev-skills/agent-docs/scripts/agent-docs --no-user-config lint
+      - run: pnpm build
+      - run: pnpm test
+
+  interface:
+    name: Interface (${{ matrix.part }}/3)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - run: pnpm test:ui --shard=${{ matrix.part }}/3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: interface-${{ matrix.part }}
+          path: test-results
+          retention-days: 7
+
+  app:
+    name: App on ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Mac, os: macos-15 }
+          - { name: Windows, os: windows-2025 }
+          - { name: Linux, os: ubuntu-22.04 }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          rust: true
+      - run: pnpm test:engine
+      - run: pnpm build
+      - run: cargo clippy --locked --all-targets -- -D warnings
+        working-directory: src-tauri
+      - run: cargo test --locked
+        working-directory: src-tauri
+      - name: Install Claude Code and Codex the way the app does
+        run: cargo test --locked -- --ignored --nocapture
+        working-directory: src-tauri
+      - name: Use the app like someone on the first day
+        run: |
+          pnpm tauri build --debug --no-bundle --features drive --config '{"build":{"beforeBuildCommand":""}}'
+          ${{ runner.os == 'Linux' && 'xvfb-run --auto-servernum --server-args="-screen 0 1600x1000x24"' || '' }} \
+            node tests/desktop/first-day.mjs "src-tauri/target/debug/lets-drawing-studio${{ runner.os == 'Windows' && '.exe' || '' }}" pictures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: first-day-${{ matrix.name }}
+          path: pictures
+          if-no-files-found: ignore
+          retention-days: 7
