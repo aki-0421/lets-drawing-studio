@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans: -apple-system, "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", "Noto Sans JP", system-ui, sans-serif;
+    --font-heading: var(--font-sans);
+    --color-surround: var(--surround);
+    --color-line: var(--line);
+    --color-selected: var(--selected);
+    --color-note: var(--note);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --surround: #c6c9cf;
+  --line: #d2d5da;
+  --background: #f0f1f3;
+  --foreground: #1e2024;
+  --card: #ffffff;
+  --card-foreground: #1e2024;
+  --popover: #ffffff;
+  --popover-foreground: #1e2024;
+  --primary: #2c6cb4;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e4e8;
+  --secondary-foreground: #1e2024;
+  --muted: #e2e4e8;
+  --muted-foreground: #5c6068;
+  --accent: #dfe2e7;
+  --accent-foreground: #1e2024;
+  --selected: #c9dcf0;
+  --destructive: #c5352c;
+  --note: #d3271c;
+  --border: #00000021;
+  --input: #0000002e;
+  --ring: #2c6cb4;
+  --radius: 0.45rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --surround: #1d1e21;
+  --line: #1b1c1f;
+  --background: #2b2c30;
+  --foreground: #ececef;
+  --card: #35363b;
+  --card-foreground: #ececef;
+  --popover: #36373c;
+  --popover-foreground: #ececef;
+  --primary: #4583c6;
+  --primary-foreground: #ffffff;
+  --secondary: #404147;
+  --secondary-foreground: #ececef;
+  --muted: #3d3e44;
+  --muted-foreground: #a9abb3;
+  --accent: #404147;
+  --accent-foreground: #ffffff;
+  --selected: #425d79;
+  --destructive: #ec7068;
+  --note: #ff6257;
+  --border: #ffffff1c;
+  --input: #ffffff26;
+  --ring: #6fa6de;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-size: 15px;
+  }
+  body {
+    @apply h-dvh overflow-hidden bg-background text-sm text-foreground antialiased;
+    font-feature-settings: "palt" 0;
+    line-break: strict;
+    overscroll-behavior: none;
+  }
+  /* An app does not select its own labels. Text meant for copying opts in. */
+  body {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  input,
+  textarea,
+  .selectable {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: default;
+  }
+}
+
+@utility checker {
+  background-color: #ffffff;
+  background-image: conic-gradient(#d4d6da 25%, transparent 0 50%, #d4d6da 0 75%, transparent 0);
+  background-size: 10px 10px;
+}
+
+@utility quiet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 22%, transparent) transparent;
+}
