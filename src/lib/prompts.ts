@@ -40,7 +40,7 @@ export function rules(taste: string[], drawing: string): string {
 最初に \`.claude/skills/lets-drawing/SKILL.md\`（同じものが \`.agents/skills/lets-drawing/\` にもあります）を読み、工程ごとに必要な参照先を開いてください。
 
 ## 作業場所と道具
-- 今いるフォルダがこの作品専用の作業場所です。作るファイルはすべてこの中に置き、スキルのフォルダは変更しません。
+- 今いるフォルダがこの作品専用の作業場所です。作るファイルはすべてこの中に置き、スキルのフォルダは変更しません。ほかの場所にあるファイルは、本人に頼まれたときだけ変更します。
 - スキルの説明にある \`node "$S/scripts/run.mjs" <コマンド>\` は、すべて \`drawing <コマンド>\` に置き換えて実行します。処理は同じで、速く動き、描いた結果がアプリの画面に出ます。見つからないときは \`${drawing}\` を使います。
 - 自分で書いた Python は \`drawing python <ファイル> [引数]\` で実行します。スキルのモジュール（drawing、regions、batch など）と numpy、PIL、cv2 をそのまま import できます。
 - 画像生成は \`drawing image\` だけを使います。例 \`drawing image --prompt-file concept/prompts/A.txt --ref setting/a.png --ref concept/poses/A.webp -o concept/A.png\`。複数枚は \`--jobs jobs.json\`（\`[{"prompt_file","references","output"}]\`）で同時に頼めます。1枚に数分かかります。使えないと返ってきたら、画像生成なしで進めます。
@@ -162,9 +162,10 @@ ${GOAL}
 途中で確認を求めず、条件がそろうまで続けてください。`
 }
 
+/** An agent that was once refused a command may not try it again by itself, even when it would work by now. */
 export function resume(missing: string): string {
   return `まだ途中です。${missing}
-今の状態を \`state.md\` と記録から確かめて、続きから進めてください。条件がそろうまで止まらずに描きます。`
+今の状態を \`state.md\` と記録から確かめて、続きから進めてください。前に実行できなかったコマンドも、もう一度実行します。条件がそろうまで止まらずに描きます。`
 }
 
 /** Said first when the canvas went back to an earlier version. */

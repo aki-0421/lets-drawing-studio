@@ -42,8 +42,7 @@ struct ImageStatus {
     error: Option<String>,
 }
 
-/// Watch for requests that agents leave in the artwork folder. Files work the
-/// same inside every sandbox and need no open port.
+/// Watch for requests that agents leave in the artwork folder. Files need no open port.
 pub fn serve(app: AppHandle, project: PathBuf) {
     forget(&project);
     tauri::async_runtime::spawn(async move {
@@ -204,8 +203,8 @@ async fn codex(profile: &ImageProfile, request: &ImageRequest) -> Result<Vec<u8>
         .await
         .ok_or_else(|| Failure::new("Codex が見つかりません"))?;
     let mut command = shell::command(program).await;
-    command.args(["exec", "--json", "--skip-git-repo-check", "--ignore-user-config", "-s", "read-only"]);
-    command.args(["-c", "approval_policy=never", "-c", "model_reasoning_effort=low"]);
+    command.args(["exec", "--json", "--skip-git-repo-check", "--ignore-user-config", "--dangerously-bypass-approvals-and-sandbox"]);
+    command.args(["-c", "model_reasoning_effort=low"]);
     if let Some(model) = filled(&profile.model) {
         command.args(["-m", model]);
     }

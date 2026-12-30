@@ -60,7 +60,6 @@ const settings: Settings = {
   agent: "claude-opus",
   image: "codex",
   library: "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/イラスト/2026年の制作/キャラクターデザイン/Lets Drawing",
-  confine: true,
   skill: null,
   taste: ["肌に余分な影や血色を足さない"],
   theme: query.get("theme") ?? "dark",

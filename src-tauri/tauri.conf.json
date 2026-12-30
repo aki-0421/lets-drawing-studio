@@ -56,11 +56,6 @@
       "../LICENSE": "LICENSE",
       "../THIRD_PARTY_LICENSES.txt": "THIRD_PARTY_LICENSES.txt"
     },
-    "linux": {
-      "deb": {
-        "recommends": ["bubblewrap", "socat"]
-      }
-    },
     "macOS": {
       "minimumSystemVersion": "14.0",
       "signingIdentity": "-"

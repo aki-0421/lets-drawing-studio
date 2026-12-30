@@ -1,7 +1,7 @@
 ---
 title: しくみ
 description: フォルダの役割、作品の記録、描き手への依頼、画面の復帰、描画エンジン、スキルの置き場所を説明する。
-updated: 2026-12-25
+updated: 2026-12-30
 read_when:
   - 変更する場所を探すとき。
   - 筆順の記録、描き手とのやりとり、手描きの合成に関わる変更をするとき。
@@ -29,6 +29,7 @@ site/            ダウンロードページ（GitHub Pages）
 ## 描き手とのやりとり
 
 - **依頼**は段階ごとの指示文です（`src/lib/prompts.ts`）。段階が終わったかどうかは、できたファイルを見て判断します。足りなければ続きを頼みます。
+- **描き手を制限しません。** Claude Code は `bypassPermissions`、Codex は `--dangerously-bypass-approvals-and-sandbox` で起動し、確認なしでパソコン全体を使えるようにします（`src-tauri/src/agent.rs`、`src-tauri/src/images.rs`）。0.1.0 では作品フォルダの外への書き込みを防いでいましたが、Windows では Claude Code の PowerShell と Codex のコマンドがすべて拒否され、絵を描けませんでした。
 - **届いていない依頼は残ります。** 描き手が受け取るまで、依頼と途中の希望を作品に保存します（`project.json` の `task` と `queue`）。止まっても、アプリを閉じても、同じ所から頼み直せます。
 - **画面が落ちても戻ります。** 画面を描くプロセスが異常終了すると、読み込み直して開いていた作品へ戻ります。描き手が動いていれば、続きを頼みます（`src-tauri/src/rescue.rs`）。
 

@@ -101,8 +101,6 @@ pub struct Settings {
     pub agent: String,
     pub image: String,
     pub library: PathBuf,
-    /// Keep agents from writing outside the artwork folder.
-    pub confine: bool,
     /// Another copy of the lets-drawing skill, for people who develop it.
     pub skill: Option<PathBuf>,
     /// Wishes that apply to every artwork.
@@ -164,7 +162,6 @@ impl Default for Settings {
             agent: "claude-opus".into(),
             image: "codex".into(),
             library: paths::default_library(),
-            confine: true,
             skill: None,
             taste: vec![],
             theme: "dark".into(),
@@ -275,8 +272,8 @@ mod tests {
     #[test]
     fn artists_think_as_deeply_as_they_can_unless_told_otherwise() {
         assert_eq!(efforts(&Settings::default()), [Some("max"); 4]);
-        // Saved by an earlier version, in which the person had only changed Codex.
-        let saved = r#"{"agent": "claude-opus", "agents": [
+        // Saved by an earlier version, in which the person had only changed Codex. It also has an option that is gone.
+        let saved = r#"{"agent": "claude-opus", "confine": true, "agents": [
             {"id": "claude-opus", "name": "A", "kind": "claude", "effort": "high"},
             {"id": "claude-sonnet", "name": "B", "kind": "claude", "effort": null},
             {"id": "codex", "name": "C", "kind": "codex", "effort": "medium"},

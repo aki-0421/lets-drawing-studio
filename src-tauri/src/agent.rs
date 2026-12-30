@@ -292,46 +292,23 @@ fn classify(message: &str, resumed: bool) -> Outcome {
 
 // ---- starting
 
-/// Git Bash is optional on Windows. Without it Claude works in PowerShell.
-const SHELLS: &str = if cfg!(windows) { "Bash,PowerShell" } else { "Bash" };
-const READING: &str = "Read,Glob,Grep,WebSearch,WebFetch,Skill,Task";
-const EDITING: &str = "Edit,Write";
-
-/// Tools that never ask. Edits inside the artwork are accepted by the permission
-/// mode, so leaving them out here is what keeps other folders untouched.
-fn allowed_tools(confine: bool) -> String {
-    if confine { format!("{SHELLS},{READING}") } else { format!("{SHELLS},{READING},{EDITING}") }
-}
+/// What Claude works with. Git Bash is optional on Windows. Without it Claude works in PowerShell.
+const TOOLS: &str = if cfg!(windows) {
+    "Bash,PowerShell,Read,Glob,Grep,WebSearch,WebFetch,Skill,Task,Edit,Write"
+} else {
+    "Bash,Read,Glob,Grep,WebSearch,WebFetch,Skill,Task,Edit,Write"
+};
 
 fn claude_message(id: &str, text: &str) -> String {
     json!({"type": "user", "uuid": id, "message": {"role": "user", "content": [{"type": "text", "text": text}]}}).to_string() + "\n"
 }
 
-async fn claude(app: &AppHandle, profile: &AgentProfile, turn: &Turn) -> Result<Command> {
+async fn claude(profile: &AgentProfile, turn: &Turn) -> Result<Command> {
     let program = shell::find(filled(&profile.command).unwrap_or("claude"))
         .await
         .ok_or_else(|| Failure::new("Claude が見つかりません。設定から準備の状態を確かめてください"))?;
-    let studio = turn.project.join(".studio");
-    let rules = studio.join("rules.md");
+    let rules = turn.project.join(".studio/rules.md");
     paths::write_atomic(&rules, turn.system.as_bytes())?;
-    let confine = settings::current(app).confine;
-    #[cfg(target_os = "linux")]
-    if confine {
-        can_confine().await?;
-    }
-    let options = json!({
-        "sandbox": {
-            "enabled": confine,
-            // Without this Claude goes on unconfined when something is missing.
-            // Windows has no such protection, where this would keep it from starting.
-            "failIfUnavailable": confine && !cfg!(windows),
-            "autoAllowBashIfSandboxed": true,
-            "allowUnsandboxedCommands": !confine,
-            "network": {"allowedDomains": ["*"]},
-        }
-    });
-    let settings_file = studio.join("claude.json");
-    paths::write_atomic(&settings_file, options.to_string().as_bytes())?;
     let mut command = shell::command(program).await;
     command
         .args(["-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages"])
@@ -339,9 +316,9 @@ async fn claude(app: &AppHandle, profile: &AgentProfile, turn: &Turn) -> Result<
         .arg("--replay-user-messages")
         // The person's own plugins, hooks and servers do not belong to the studio.
         .args(["--setting-sources", "project", "--strict-mcp-config"])
-        .args(["--permission-mode", "acceptEdits", "--tools", &allowed_tools(false), "--allowedTools", &allowed_tools(confine)])
-        .arg("--settings")
-        .arg(&settings_file)
+        // Nobody is there to be asked, so the artist may use the whole computer. Where an
+        // organization forbids that mode, the list of tools that need no permission counts.
+        .args(["--permission-mode", "bypassPermissions", "--tools", TOOLS, "--allowedTools", TOOLS])
         .arg("--append-system-prompt-file")
         .arg(&rules);
     if let Some(model) = filled(&profile.model) {
@@ -361,41 +338,19 @@ async fn claude(app: &AppHandle, profile: &AgentProfile, turn: &Turn) -> Result<
     Ok(command)
 }
 
-/// Claude confines commands on Linux with two programs that not every system has,
-/// and some systems forbid them their work.
-#[cfg(target_os = "linux")]
-async fn can_confine() -> Result<()> {
-    const OR: &str = "設定の「そのほか」で、描き手が触れる範囲の制限を外しても始められます。";
-    let (Some(bwrap), Some(_)) = (shell::find("bwrap").await, shell::find("socat").await) else {
-        return Err(Failure::new(format!(
-            "描き手を作品フォルダの中だけで動かすための部品が足りません。ターミナルで「sudo apt install bubblewrap socat」を実行してください。{OR}"
-        )));
-    };
-    let test = ["--unshare-net", "--unshare-pid", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "true"];
-    match shell::capture(&bwrap, &test, Duration::from_secs(10)).await {
-        Some((true, _)) => Ok(()),
-        found => Err(Failure::with(
-            format!("描き手を作品フォルダの中だけで動かす仕組みが、この Linux の安全設定（AppArmor など）で止められています。{OR}"),
-            format!("{}\n\n直し方: https://code.claude.com/docs/en/sandbox-troubleshooting", found.map(|(_, text)| text).unwrap_or_default()),
-        )),
-    }
-}
-
-async fn codex(app: &AppHandle, profile: &AgentProfile, turn: &Turn) -> Result<Command> {
+async fn codex(profile: &AgentProfile, turn: &Turn) -> Result<Command> {
     let program = shell::find(filled(&profile.command).unwrap_or("codex"))
         .await
         .ok_or_else(|| Failure::new("Codex が見つかりません。設定から準備の状態を確かめてください"))?;
-    let mode = if settings::current(app).confine { "workspace-write" } else { "danger-full-access" };
     let mut command = shell::command(program).await;
     command.arg("exec");
     if turn.session.is_some() {
         command.arg("resume");
     }
     command
-        .args(["--json", "--skip-git-repo-check"])
+        .args(["--json", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox"])
         // Plain words are read as text, and quotes would not survive the .cmd starter on Windows.
-        .args(["-c", &format!("sandbox_mode={mode}"), "-c", "approval_policy=never"])
-        .args(["-c", "sandbox_workspace_write.network_access=true", "-c", "web_search=live"]);
+        .args(["-c", "web_search=live"]);
     if let Some(model) = filled(&profile.model) {
         command.args(["-m", model]);
     }
@@ -452,8 +407,8 @@ async fn launch(app: &AppHandle, id: &str, turn: Turn, events: Channel<AgentEven
         .find(|p| p.id == turn.profile)
         .ok_or_else(|| Failure::new("選ばれた描き手が設定に見つかりません"))?;
     let (mut command, format) = match profile.kind {
-        AgentKind::Claude => (claude(app, &profile, &turn).await?, OutputFormat::Claude),
-        AgentKind::Codex => (codex(app, &profile, &turn).await?, OutputFormat::Codex),
+        AgentKind::Claude => (claude(&profile, &turn).await?, OutputFormat::Claude),
+        AgentKind::Codex => (codex(&profile, &turn).await?, OutputFormat::Codex),
         AgentKind::Custom => (custom(&profile, &turn).await?, profile.format),
     };
     engine::write_shim(app)?;
@@ -722,10 +677,21 @@ mod tests {
         assert_eq!(next_line(&mut output).await, None);
     }
 
-    #[test]
-    fn a_confined_agent_must_ask_before_editing_elsewhere() {
-        assert!(!allowed_tools(true).contains("Write") && !allowed_tools(true).contains("Edit"));
-        assert!(allowed_tools(false).ends_with("Edit,Write"));
+    #[tokio::test]
+    async fn artists_may_use_the_whole_computer() {
+        let project = std::env::temp_dir().join(format!("artwork-{}", uuid::Uuid::new_v4().simple()));
+        // Any program will do, because it is never started.
+        let program = std::env::current_exe().unwrap();
+        let profile = |kind| serde_json::from_value(json!({"id": "x", "name": "x", "kind": kind, "command": program})).unwrap();
+        let line = |command: Command| command.as_std().get_args().map(|a| a.to_string_lossy()).collect::<Vec<_>>().join(" ");
+        for session in [None, Some("s1".into())] {
+            let turn = Turn { project: project.clone(), profile: "x".into(), prompt: "続き".into(), system: "きまり".into(), session };
+            let claude = line(claude(&profile("claude"), &turn).await.unwrap());
+            assert!(claude.contains("--permission-mode bypassPermissions"), "{claude}");
+            let codex = line(codex(&profile("codex"), &turn).await.unwrap());
+            assert!(codex.contains("--dangerously-bypass-approvals-and-sandbox"), "{codex}");
+        }
+        std::fs::remove_dir_all(project).unwrap();
     }
 
     #[test]

@@ -1,7 +1,7 @@
 ---
 title: ビルドと公開
 description: 新しいバージョンを公開する手順、配布ファイルの作り方と名前、署名の状態、ダウンロードページの更新、ライセンス一覧の更新を説明する。
-updated: 2026-12-25
+updated: 2026-12-30
 read_when:
   - 新しいバージョンを公開するとき。
   - 配布ファイル、インストール画面、ダウンロードページを変えるとき。
@@ -13,7 +13,7 @@ read_when:
 
 ## 新しいバージョンを公開する
 
-1. `package.json` の `version` を上げ、`src-tauri/Cargo.toml` も同じ番号にします。アプリの表示と配布ファイルは `package.json` の番号を使います。
+1. `package.json` の `version` を上げ、`src-tauri/Cargo.toml` も同じ番号にします。`src-tauri` で `cargo check` を実行すると、`Cargo.lock` の番号もそろいます。アプリの表示と配布ファイルは `package.json` の番号を使います。
 2. 変更を `develop` に入れ、CI が通ったことを確かめます。
 3. 同じ番号のタグを push します。
 

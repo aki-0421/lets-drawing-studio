@@ -546,7 +546,7 @@ test("every page of the settings fits its window", async ({ page }) => {
     await expect(panel).toBeVisible()
     expect(await page.getByRole("dialog").evaluate((e) => e.scrollWidth - e.clientWidth), name).toBe(0)
   }
-  await expect(page.getByRole("switch")).toBeInViewport()
+  await expect(page.getByRole("button", { name: "ソースコード" })).toBeInViewport()
 })
 
 test("a page that had to be loaded again returns to the artwork", async ({ page }) => {

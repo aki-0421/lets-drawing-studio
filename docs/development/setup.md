@@ -1,7 +1,7 @@
 ---
 title: 開発環境とテスト
 description: 開発に必要なソフト、起動のしかた、テストの種類と実行方法、画面の見本を切り替える方法を説明する。
-updated: 2026-12-25
+updated: 2026-12-30
 read_when:
   - リポジトリを手元で動かすとき。
   - テストを実行、追加、調査するとき。
@@ -34,7 +34,7 @@ pnpm build && cargo test --manifest-path src-tauri/Cargo.toml   # Rust（画面�
 
 PR と `develop` への push では、GitHub Actions（`.github/workflows/ci.yml`）が同じテストをします。Rust と描き手のコマンドのテストは、Mac、Windows、Linux の3つで動きます。
 
-`tests/desktop/first-day.mjs` は、見本を開いて線を描き、PNG と PSD を書き出すまでを実際のアプリで確かめます。使い方はファイルの先頭にあります。
+`tests/desktop/first-day.mjs` は、見本を開いて線を描き、PNG と PSD を書き出し、Claude Code にラフを出してもらうまでを、実際のアプリで確かめます。Claude のサービスは代役（`tests/desktop/stand-in.mjs`）が務めるので、アカウントは要りません。使い方はファイルの先頭にあります。
 
 ## 画面の見本
 

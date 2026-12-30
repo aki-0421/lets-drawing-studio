@@ -1,5 +1,6 @@
 // Uses the real app like someone on the first day: opens the sample, draws a line,
-// and exports the picture. The drawing engine is downloaded on the way.
+// exports the picture, and asks Claude for roughs. The drawing engine is downloaded
+// on the way. Claude Code has to be there, but needs no account.
 //
 //   node tests/desktop/first-day.mjs <app built with the `drive` feature> [folder for pictures of the screen]
 
@@ -8,13 +9,32 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSy
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { screenshot } from "./screenshot.mjs"
+import { standIn } from "./stand-in.mjs"
 
 const [program, pictures] = process.argv.slice(2)
 const folder = mkdtempSync(path.join(tmpdir(), "lets-drawing-"))
 const library = path.join(folder, "わたしの絵")
 const data = path.join(folder, "data")
 mkdirSync(data)
-writeFileSync(path.join(data, "settings.json"), JSON.stringify({ library }))
+
+const TITLES = ["窓辺のひだまり", "ひざの上の昼寝", "しっぽのあいさつ"]
+// The way of the picture leads through a file outside of the artwork.
+const elsewhere = path.join(folder, "よその絵.png")
+const claude = await standIn([
+  `drawing fit "${path.resolve("samples/demo/A.png")}" -o "${elsewhere}" --size 600 800`,
+  ...TITLES.flatMap((title, i) => {
+    const file = `concept/${"ABC"[i]}.png`
+    return [`drawing fit "${elsewhere}" -o ${file} --size 600 800`, `drawing rough ${"ABC"[i]} ${file} --title "${title}" --note "見本から"`]
+  }),
+].join("; "))
+const env = {
+  ANTHROPIC_BASE_URL: claude.url, ANTHROPIC_API_KEY: "none", CLAUDE_CONFIG_DIR: path.join(folder, "claude"), CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
+  // Next to Git Bash it is only there for people who signed in.
+  CLAUDE_CODE_USE_POWERSHELL_TOOL: "1",
+}
+writeFileSync(path.join(data, "settings.json"), JSON.stringify({
+  library, agent: "claude", agents: [{ id: "claude", name: "Claude", kind: "claude", env }], image: "none", images: [{ id: "none", name: "使わない", kind: "none" }],
+}))
 
 const app = spawn(path.resolve(program), { stdio: "inherit", env: { ...process.env, LETS_DRAWING_DRIVE: folder, LETS_DRAWING_DATA: data } })
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
@@ -110,12 +130,24 @@ async function firstDay() {
   check("the picture has its full size", png.readUInt32BE(16) === 1500 && png.readUInt32BE(20) === 2000 && png.length > 100_000)
   const psd = readFileSync(files.find((f) => f.endsWith(".psd")))
   check("the layers are in a PSD", psd.subarray(0, 4).toString() === "8BPS" && psd.length > 500_000)
+
+  await page(`
+    document.querySelector("[role=dialog] [data-slot=dialog-close]")?.click()
+    await sleep(500)
+    await press("作品の一覧へ")
+    await press("新しい絵を描く")
+    await press("窓辺に座って、猫をなでている")
+    await press("ラフを3案つくる")`)
+  const board = await wait("the roughs", 3, () => page(`return /どの案で描きますか|続きを描いてもらう/.test(text()) && text()`))
+  if (pictures) screenshot(path.join(pictures, "first-day-roughs.png"))
+  check("Claude offers three roughs", TITLES.every((title) => board.includes(title)) && existsSync(elsewhere))
 }
 
 try {
   await firstDay()
 } catch (error) {
   console.error(error)
+  console.error(`Claude Code answered: ${claude.answers.at(-1) ?? "nothing"}`)
   if (pictures) screenshot(path.join(pictures, "first-day-failed.png"))
   process.exitCode = 1
 } finally {
