@@ -15,6 +15,7 @@ mod project;
 mod rescue;
 mod settings;
 mod shell;
+mod update;
 
 use tauri::{Manager, RunEvent, WebviewWindow, WindowEvent, webview::PageLoadEvent};
 
@@ -42,12 +43,14 @@ pub fn run() {
         }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_window_state::Builder::default().build())
         .manage(agent::Runs::default())
         .manage(engine::Jobs::default())
         .manage(project::Opened::default())
         .manage(menu::Leaving::default())
         .manage(rescue::Rescue::default())
+        .manage(update::Updates::default())
         .menu(menu::build)
         .on_menu_event(|app, event| menu::forward(app, event.id().as_ref()))
         .on_window_event(|window, event| {
@@ -108,6 +111,8 @@ pub fn run() {
             settings::settings_get,
             settings::settings_set,
             shell::open_link,
+            update::update_apply,
+            update::update_fetch,
         ])
         .build(tauri::generate_context!())
         .expect("the app could not start")
@@ -115,6 +120,8 @@ pub fn run() {
             if let RunEvent::Exit = event {
                 agent::stop_all(app);
                 engine::stop_all(app);
+                #[cfg(target_os = "linux")]
+                update::begin_anew(app);
             }
         });
 }

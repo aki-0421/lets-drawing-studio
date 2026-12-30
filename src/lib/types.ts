@@ -35,6 +35,8 @@ export interface Settings {
   taste: string[]
   theme: string
   welcomed: boolean
+  /** Look for newer versions of the app and download them without being asked. */
+  updates: boolean
 }
 
 /** The programs that draw, or that make pictures for the roughs. */
@@ -57,6 +59,9 @@ export type EngineEvent =
   | { type: "step"; text: string }
   | { type: "progress"; value: number; text: string | null }
   | { type: "line"; text: string }
+
+/** On the way to a newer version of the app. */
+export type UpdateEvent = { type: "found"; version: string } | { type: "progress"; percent: number }
 
 export type Outcome = "done" | "stopped" | "login" | "limit" | "forgotten" | "failed"
 

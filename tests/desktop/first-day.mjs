@@ -5,9 +5,10 @@
 //   node tests/desktop/first-day.mjs <app built with the `drive` feature> [folder for pictures of the screen]
 
 import { spawn } from "node:child_process"
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
+import { check, pageOf, sleep, wait as waitFor } from "./drive.mjs"
 import { screenshot } from "./screenshot.mjs"
 import { standIn } from "./stand-in.mjs"
 
@@ -37,55 +38,8 @@ writeFileSync(path.join(data, "settings.json"), JSON.stringify({
 }))
 
 const app = spawn(path.resolve(program), { stdio: "inherit", env: { ...process.env, LETS_DRAWING_DRIVE: folder, LETS_DRAWING_DATA: data } })
-const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
-
-// Runs in the page in front of every piece of code.
-const HELPERS = String.raw`
-const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
-const text = () => document.body.innerText
-const until = async (what, look) => {
-  for (const end = Date.now() + 40000; Date.now() < end; await sleep(100)) {
-    const found = look()
-    if (found) return found
-  }
-  throw new Error(what + " did not appear in:\n" + text().slice(0, 1500))
-}
-const press = async (name) => {
-  const match = (e) => !e.disabled && (e.getAttribute("aria-label") ?? e.textContent).trim() === name
-  const button = await until("button " + name, () => [...document.querySelectorAll("button")].findLast(match))
-  button.click()
-  await sleep(300)
-}
-const steps = () => text().match(/([\d,]+) \/ ([\d,]+) 手/)?.slice(1)
-`
-
-async function page(code) {
-  const [question, answer] = ["in.js", "out.json"].map((name) => path.join(folder, name))
-  writeFileSync(`${question}.new`, `${HELPERS}\n${code}`)
-  renameSync(`${question}.new`, question)
-  for (const end = Date.now() + 90_000; Date.now() < end; await sleep(100)) {
-    if (app.exitCode !== null) throw new Error(`the app ended with ${app.exitCode}`)
-    if (!existsSync(answer)) continue
-    const { value, error } = JSON.parse(readFileSync(answer, "utf8"))
-    rmSync(answer)
-    if (error) throw new Error(error)
-    return value
-  }
-  throw new Error(`the page did not answer: ${code}`)
-}
-
-async function wait(what, minutes, look) {
-  for (const end = Date.now() + minutes * 60_000; Date.now() < end; await sleep(1000)) {
-    const found = await look()
-    if (found) return found
-  }
-  throw new Error(`${what} took longer than ${minutes} minutes:\n${await page("return text()")}`)
-}
-
-function check(what, holds) {
-  if (!holds) throw new Error(`not as expected: ${what}`)
-  console.log(`✓ ${what}`)
-}
+const page = pageOf(folder, app)
+const wait = (what, minutes, look) => waitFor(what, minutes, look, () => page("return text()"))
 
 async function firstDay() {
   await page(`await press("はじめる")`)

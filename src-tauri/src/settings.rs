@@ -107,6 +107,8 @@ pub struct Settings {
     pub taste: Vec<String>,
     pub theme: String,
     pub welcomed: bool,
+    /// Whether the app looks for newer versions and downloads them by itself.
+    pub updates: bool,
 }
 
 /// A field of the settings that was emptied counts as not set.
@@ -166,6 +168,7 @@ impl Default for Settings {
             taste: vec![],
             theme: "dark".into(),
             welcomed: false,
+            updates: true,
         }
     }
 }
@@ -280,6 +283,8 @@ mod tests {
             {"id": "own", "name": "D", "kind": "custom", "effort": "high"}]}"#;
         let old: Settings = serde_json::from_str(saved).unwrap();
         let mut settings = old.renewed();
+        // What it did not know is as for a new person.
+        assert!(settings.updates);
         assert_eq!(efforts(&settings), [Some("max"), Some("max"), Some("medium"), Some("high")]);
         // From now on the former default is a choice like any other.
         settings.agents[0].effort = Some("high".into());

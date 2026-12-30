@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { bridge } from "@/lib/bridge"
 import { cn } from "@/lib/utils"
+import { UpdateButton } from "./update-dialog"
 
 /** The top edge of the window. On macOS it also holds the window buttons. */
 export function TitleBar({ children, center, actions }: { children?: ReactNode; center?: ReactNode; actions?: ReactNode }) {
@@ -16,6 +17,7 @@ export function TitleBar({ children, center, actions }: { children?: ReactNode; 
         {center}
       </div>
       <div data-tauri-drag-region className="flex items-center justify-end gap-1">
+        <UpdateButton />
         {actions}
       </div>
     </header>

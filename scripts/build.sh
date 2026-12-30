@@ -29,10 +29,13 @@ collect() { # folder with the bundles, kind
 }
 
 mac() {
+  folder=src-tauri/target/universal-apple-darwin/release/bundle/macos
   rustup target add aarch64-apple-darwin x86_64-apple-darwin
   pnpm tauri build --target universal-apple-darwin --bundles app --config "$CONFIG"
   uv run -q --no-project --python 3.12 --with-requirements scripts/dmg.txt python -B scripts/dmg.py \
-    "src-tauri/target/universal-apple-darwin/release/bundle/macos/Lets Drawing Studio.app" release/Lets-Drawing-Studio-Mac.dmg
+    "$folder/Lets Drawing Studio.app" release/Lets-Drawing-Studio-Mac.dmg
+  # An installed app replaces itself with this. Notes of the Finder in it would break the signature.
+  tar --no-mac-metadata --no-xattrs -czf release/update-mac.app.tar.gz -C "$folder" "Lets Drawing Studio.app"
 }
 
 image() { # platform, system

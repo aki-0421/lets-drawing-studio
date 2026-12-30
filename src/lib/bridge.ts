@@ -1,7 +1,7 @@
 /** Everything the interface asks of the desktop side. */
 
 import type {
-  AgentEvent, EngineEvent, FileEntry, ImageProfile, ImageStatus, Report, Settings, Summary, ToolId, Turn,
+  AgentEvent, EngineEvent, FileEntry, ImageProfile, ImageStatus, Report, Settings, Summary, ToolId, Turn, UpdateEvent,
 } from "./types"
 
 export interface Pen {
@@ -62,6 +62,10 @@ export interface Bridge {
   /** Called when the window is about to close. It stays open until `quit` is called. */
   onClose(on: () => void): Promise<() => void>
   quit(): Promise<void>
+  /** Look for a newer version of the app and download it. Null when this is the latest. */
+  fetchUpdate(on: (e: UpdateEvent) => void): Promise<string | null>
+  /** Put the downloaded version in the place of this one. The app starts anew, unless that fails. */
+  applyUpdate(): Promise<void>
   onMenu(on: (id: string) => void): Promise<() => void>
   onPen(on: (pen: Pen) => void): Promise<() => void>
   onImage(on: (status: ImageStatus) => void): Promise<() => void>
@@ -162,6 +166,8 @@ async function desktop(): Promise<Bridge> {
         on()
       }),
     quit: () => win.getCurrentWindow().destroy(),
+    fetchUpdate: (on) => invoke("update_fetch", { events: channel(on) }),
+    applyUpdate: () => invoke("update_apply"),
     onMenu: async (on) => {
       const off = await listen<string>("menu", (e) => {
         if (e.payload === "quit") heard()

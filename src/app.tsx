@@ -12,12 +12,14 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { UpdateDialog } from "@/components/update-dialog"
 import { WelcomeDialog } from "@/components/welcome-dialog"
 import { bridge } from "@/lib/bridge"
 import { HELP } from "@/lib/links"
 import { typing } from "@/lib/page"
 import { applyTheme, notify, useApp } from "@/state/app"
 import { addFiles } from "@/state/draft"
+import { changeVersion, lookForUpdate, useUpdate } from "@/state/update"
 import { brushSize, currentStage, redo, setSize, undo, useCanvas } from "@/studio/canvas"
 import { closeDrawing, goHome, onImageStatus, stay, useStudio } from "@/studio/session"
 
@@ -45,7 +47,9 @@ export function App() {
   const [leaving, setLeaving] = useState<{ open: boolean; busy: keyof typeof LEAVING }>({ open: false, busy: "drawing" })
   const unsaved = useApp((s) => s.unsaved)
 
-  const leave = useCallback(async (sure = false, anyway = false) => {
+  /** End the app, or let the newer version take its place. */
+  const leave = useCallback(async (how: { sure?: boolean; anyway?: boolean; update?: boolean } = {}) => {
+    const { sure = false, anyway = false, update = false } = how
     const busy = useStudio.getState().run ? "drawing" : useApp.getState().exporting ? "exporting" : null
     if (!sure && busy) {
       setLeaving({ open: true, busy })
@@ -55,11 +59,17 @@ export function App() {
     // The person must be able to leave even when saving hangs, but not without knowing.
     const late = new Promise<boolean>((r) => setTimeout(() => r(anyway), 4000))
     if (!(await Promise.race([closing, late]))) {
-      useApp.setState({ unsaved: () => void leave(true, true) })
+      useApp.setState({ unsaved: () => void leave({ ...how, sure: true, anyway: true }) })
       // A slow drive may still manage it while the question is open.
       if (!(await closing)) return
+      useApp.setState({ unsaved: null })
     }
-    await bridge.quit()
+    // Ending the app while it is replaced could leave the person without one that works.
+    if (useUpdate.getState().changing) return
+    if (!update) return bridge.quit()
+    // This is where the person goes on if it does not work.
+    void goHome()
+    await changeVersion()
   }, [])
 
   const act = useCallback((id: string) => {
@@ -72,6 +82,9 @@ export function App() {
       case "settings": return useApp.setState({ settingsTab: "tools" })
       case "shortcuts": return useApp.setState({ shortcuts: true })
       case "help": return void bridge.openUrl(HELP).catch(notify)
+      case "update":
+        useApp.setState({ settingsTab: "general" })
+        return void lookForUpdate()
       case "new": return studio ? void goHome().then((left) => left && useApp.setState({ screen: "new" })) : useApp.setState({ screen: "new" })
       case "home": return studio ? void goHome() : useApp.setState({ screen: "home" })
       case "import": return void pickAndImport()
@@ -166,6 +179,7 @@ export function App() {
       <SettingsDialog />
       <WelcomeDialog />
       <ShortcutsDialog />
+      <UpdateDialog onAgree={() => void leave({ sure: true, update: true })} />
       <Toaster position="top-center" />
       <AlertDialog open={leaving.open} onOpenChange={(open) => setLeaving({ ...leaving, open })}>
         <AlertDialogContent>
@@ -175,7 +189,7 @@ export function App() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{LEAVING[leaving.busy].stay}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => void leave(true)}>{LEAVING[leaving.busy].leave}</AlertDialogAction>
+            <AlertDialogAction onClick={() => void leave({ sure: true })}>{LEAVING[leaving.busy].leave}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

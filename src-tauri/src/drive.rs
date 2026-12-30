@@ -36,14 +36,16 @@ pub fn watch(app: &AppHandle) {
             let _ = std::fs::remove_file(&file);
             let Some(window) = app.get_webview_window("main") else { continue };
             let script = format!(
-                "window.__drive = null; (async () => {{ {code} }})().then((v) => {{ window.__drive = {{ value: v ?? null }} }}, (e) => {{ window.__drive = {{ error: String(e?.stack ?? e?.message ?? e) }} }})"
+                "window.__drive = null; (async () => {{ {code} }})().then((v) => {{ window.__drive = {{ value: v ?? null }} }}, (e) => {{ window.__drive = {{ error: `${{e?.message ?? e}}\n${{e?.stack}}` }} }})"
             );
             let _ = window.eval(&script);
             for _ in 0..600 {
                 tokio::time::sleep(Duration::from_millis(100)).await;
                 let (sender, receiver) = tokio::sync::oneshot::channel();
                 let sender = std::sync::Mutex::new(Some(sender));
-                let _ = window.eval_with_callback("JSON.stringify(window.__drive)", move |text| {
+                // A page that crashed or was loaded again knows nothing about the question.
+                let look = "JSON.stringify(window.__drive === undefined ? { error: 'the page was loaded again' } : window.__drive)";
+                let _ = window.eval_with_callback(look, move |text| {
                     if let Some(sender) = sender.lock().ok().and_then(|mut s| s.take()) {
                         let _ = sender.send(text);
                     }
