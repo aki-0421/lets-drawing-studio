@@ -5,7 +5,8 @@
 //   node tests/desktop/packages.mjs <folder for pictures of the screen>
 
 import { spawn, spawnSync } from "node:child_process"
-import { chmodSync } from "node:fs"
+import { chmodSync, mkdtempSync } from "node:fs"
+import { tmpdir } from "node:os"
 import path from "node:path"
 import { screenshot } from "./screenshot.mjs"
 
@@ -42,6 +43,11 @@ const SYSTEMS = {
     // A broken signature makes macOS call the app damaged, and there is no way around that.
     run("codesign", "--verify", "--deep", "--strict", "--verbose=2", app)
     run("lipo", `${app}/Contents/MacOS/lets-drawing-studio`, "-verify_arch", "arm64", "x86_64")
+    // Installed apps replace themselves with this one, so it has to arrive just as whole.
+    const folder = mkdtempSync(path.join(tmpdir(), "lets-drawing-"))
+    run("tar", "-xzf", "release/update-mac.app.tar.gz", "-C", folder)
+    run("codesign", "--verify", "--deep", "--strict", path.join(folder, path.basename(app)))
+    run("diff", "-r", app, path.join(folder, path.basename(app)))
     await show("mac-app", `${app}/Contents/MacOS/lets-drawing-studio`)
   },
   async win32() {
