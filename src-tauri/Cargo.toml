@@ -1,6 +1,6 @@
 [package]
 name = "lets-drawing-studio"
-version = "0.1.1"
+version = "0.2.0"
 description = "Draw illustrations stroke by stroke together with Claude or Codex"
 license = "MPL-2.0"
 repository = "https://github.com/aki-0421/lets-drawing-studio"
