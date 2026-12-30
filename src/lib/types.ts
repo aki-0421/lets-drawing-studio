@@ -31,7 +31,6 @@ export interface Settings {
   agent: string
   image: string
   library: string
-  confine: boolean
   skill: string | null
   taste: string[]
   theme: string

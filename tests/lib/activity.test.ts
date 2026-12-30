@@ -11,6 +11,11 @@ group("what the agent is doing", () => {
     expect(bash('node "$S/scripts/run.mjs" cleanup ink.json -o review/a')).toContain("点検")
   })
 
+  it("knows commands in the shell of Windows as well", () => {
+    expect(describe("PowerShell", { command: "drawing batch plans\\前髪.json -o ink\\a" }, "draw").label).toBe("線を引いています（前髪）")
+    expect(describe("PowerShell", { command: "drawing preview art.py", description: "目元を拡大して見直しています" }, "draw").label).toBe("目元を拡大して見直しています")
+  })
+
   it("prefers the agent's own words when they are plain", () => {
     expect(bash("drawing preview art.py", "目元を拡大して見直しています")).toBe("目元を拡大して見直しています")
     expect(bash("drawing preview art.py", "art.py をプレビューする")).toContain("見直して")

@@ -12,7 +12,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Spinner } from "@/components/ui/spinner"
-import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { bridge, failure } from "@/lib/bridge"
@@ -562,15 +561,6 @@ function GeneralTab() {
           <Button size="sm" variant="outline" onClick={() => void folder("library", "作品を保存する場所")}><FolderOpenIcon />変える</Button>
         </div>
       </Field>
-      <Label className="flex items-start gap-3 rounded-lg border bg-card px-3.5 py-3 font-normal">
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-medium">描き手が触れる範囲を作品フォルダに限る</span>
-          <span className="mt-0.5 block text-xs text-pretty text-muted-foreground">
-            ほかのファイルを変えられないようにします。ふだんはオンのままにしてください。Windows の Claude では、コマンドの実行までは制限できません。
-          </span>
-        </span>
-        <Switch checked={settings.confine} onCheckedChange={(confine) => void changeSettings({ confine })} />
-      </Label>
       <Field label="描き方の手順（lets-drawing スキル）" note="手順を自分で改良しているときに、そのフォルダを指定できます。これから作る作品で使います。">
         <div className="flex items-center gap-2">
           <span className={cn("selectable min-w-0 flex-1 truncate rounded-md border bg-card px-2.5 py-1.5 text-xs", !settings.skill && "text-muted-foreground")}>{settings.skill ?? "アプリに入っているもの"}</span>

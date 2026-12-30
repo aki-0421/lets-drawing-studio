@@ -74,7 +74,8 @@ function shell(command: string, job: Job): Described {
 export function describe(name: string, input: Record<string, unknown>, job: Job): Described {
   const path = text(input.file_path) || text(input.path)
   switch (name) {
-    case "Bash": {
+    case "Bash":
+    case "PowerShell": {
       const known = shell(text(input.command), job)
       const said = own(text(input.description))
       return said ? { ...known, label: said } : known
