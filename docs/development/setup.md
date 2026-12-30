@@ -36,6 +36,8 @@ PR と `develop` への push では、GitHub Actions（`.github/workflows/ci.yml
 
 `tests/desktop/first-day.mjs` は、見本を開いて線を描き、PNG と PSD を書き出し、Claude Code にラフを出してもらうまでを、実際のアプリで確かめます。Claude のサービスは代役（`tests/desktop/stand-in.mjs`）が務めるので、アカウントは要りません。使い方はファイルの先頭にあります。
 
+`tests/desktop/update.mjs` は、古い番号のアプリが新しい番号のアプリに自分を置き換え、開き直すまでを確かめます。鍵と配布元はその場で用意するので、公開したものには触れません。Mac では、ふだん使っているアプリと別のアプリとして動きます。
+
 ## 画面の見本
 
 `pnpm dev` の URL に次を付けると、状態を切り替えられます。
@@ -45,7 +47,8 @@ PR と `develop` への push では、GitHub Actions（`.github/workflows/ci.yml
 | `?theme=light` | 明るい画面 |
 | `?welcome&setup` | 初めて開いたとき |
 | `?bare` | Claude も Codex も入っていない |
-| `?offline` | インストールに失敗する |
+| `?offline` | インストールや、新しいバージョンの確認に失敗する |
+| `?update`、`?update=broken` | 新しいバージョンがある、入れ替えに失敗する |
 | `?login=no`、`?without=codex` | ログインしていない、片方だけがない |
 | `?empty` | 作品がない |
 | `?pace=8` | 見本の描き手を速く動かす |
