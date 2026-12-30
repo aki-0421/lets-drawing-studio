@@ -1,7 +1,7 @@
 {
   "name": "lets-drawing-studio",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Draw illustrations stroke by stroke together with Claude or Codex",
   "license": "MPL-2.0",
   "homepage": "https://aki-0421.github.io/lets-drawing-studio/",
