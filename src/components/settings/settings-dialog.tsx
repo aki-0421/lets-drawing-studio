@@ -1,4 +1,4 @@
-import { CheckIcon, CircleDashedIcon, DownloadIcon, FolderOpenIcon, KeyRoundIcon, PlayIcon, PlusIcon, RefreshCwIcon, StarIcon, Trash2Icon } from "lucide-react"
+import { CheckIcon, CircleArrowUpIcon, CircleDashedIcon, DownloadIcon, FolderOpenIcon, KeyRoundIcon, PlayIcon, PlusIcon, RefreshCwIcon, StarIcon, Trash2Icon } from "lucide-react"
 import { type ReactNode, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { SetupButtons, TOOLS, useSetup } from "@/components/common/providers"
@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Spinner } from "@/components/ui/spinner"
+import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { bridge, failure } from "@/lib/bridge"
@@ -19,6 +20,7 @@ import { HELP, SOURCE } from "@/lib/links"
 import type { AgentProfile, ImageProfile, Tool, ToolId } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { changeSettings, checkTools, notify, prepareEngine, refreshLibrary, type SettingsTab, useApp } from "@/state/app"
+import { lookForUpdate, useUpdate } from "@/state/update"
 import { version } from "../../../package.json"
 
 /** Environment variables are written differently in the Windows shell. */
@@ -539,6 +541,48 @@ function TasteTab() {
   )
 }
 
+/** What is known about newer versions, and a way to look for one right now. */
+function Updates() {
+  const { step, version: newer, percent, problem } = useUpdate()
+  const automatic = useApp((s) => s.settings.updates)
+  const busy = step === "looking" || step === "loading"
+  const text =
+    step === "looking" ? "新しいバージョンがあるか確かめています"
+      : step === "loading" ? `バージョン ${newer} をダウンロードしています${percent === null ? "" : `（${percent}%）`}`
+        : step === "ready" ? `バージョン ${newer} に更新できます`
+          : step === "latest" ? `最新のバージョンです（${version}）` : (problem ?? `今のバージョンは ${version} です`)
+  return (
+    <Field label="アプリの更新">
+      <div className="flex items-center gap-2">
+        <span role="status" className="min-w-0 flex-1 rounded-md border bg-card px-2.5 py-1.5 text-xs text-pretty tabular-nums">{text}</span>
+        {step === "ready" ? (
+          <Button
+            size="sm"
+            onClick={() => {
+              useApp.setState({ settingsTab: null })
+              useUpdate.setState({ asking: true })
+            }}
+          >
+            <CircleArrowUpIcon />更新する
+          </Button>
+        ) : (
+          <Button size="sm" variant="outline" disabled={busy} onClick={() => void lookForUpdate()}>{busy ? <Spinner /> : <RefreshCwIcon />}確かめる</Button>
+        )}
+      </div>
+      <Label className="py-1 text-xs font-normal">
+        <Switch
+          size="sm" checked={automatic}
+          onCheckedChange={(updates) => {
+            void changeSettings({ updates })
+            if (updates) void lookForUpdate()
+          }}
+        />
+        新しいバージョンを自動でダウンロードする
+      </Label>
+    </Field>
+  )
+}
+
 function GeneralTab() {
   const settings = useApp((s) => s.settings)
   const folder = async (key: "library" | "skill", title: string) => {
@@ -568,6 +612,7 @@ function GeneralTab() {
           <Button size="sm" variant="outline" onClick={() => void folder("skill", "lets-drawing スキルのフォルダ")}><FolderOpenIcon />選ぶ</Button>
         </div>
       </Field>
+      <Updates />
       <div className="flex flex-wrap items-center gap-x-2 border-t border-line pt-3 text-xs text-muted-foreground">
         <span className="tabular-nums">Let's Drawing Studio {version}（Mozilla Public License 2.0）</span>
         <Button size="xs" variant="link" onClick={() => void bridge.openUrl(HELP).catch(notify)}>使い方</Button>

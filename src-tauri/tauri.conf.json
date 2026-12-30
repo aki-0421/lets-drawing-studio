@@ -75,5 +75,12 @@
         ]
       }
     }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://github.com/aki-0421/lets-drawing-studio/releases/latest/download/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU5ODBGNUZCNjk1MTY1MTcKUldRWFpWRnArL1dBNldycnBUK3FSY0xjREVvK3JheVhXWm04eXh4OW1mV21Lcy85Si93Q2tKRnUK",
+      "requireSignedVersion": true
+    }
   }
 }

@@ -1083,3 +1083,175 @@ test("a missing login is explained before starting", async ({ page }) => {
   await expect(page.getByRole("button", { name: "ラフを3案つくる" })).toBeDisabled()
   await expect(page.getByRole("button", { name: "白紙から自分で描く" })).toBeEnabled()
 })
+
+const newer = (page: Page) => page.getByRole("button", { name: "新しいバージョン", exact: true })
+
+async function openGeneral(page: Page) {
+  await page.getByRole("button", { name: "設定", exact: true }).click()
+  await page.getByRole("tab", { name: "そのほか" }).click()
+}
+
+test("a newer version waits for the person, and the drawing is saved before it comes", async ({ page }) => {
+  await page.goto("/?update&pace=6")
+  await page.getByRole("button", { name: "新しい絵を描く" }).click()
+  await page.getByRole("button", { name: "白紙から自分で描く" }).click()
+  await expect(page.getByText("まだ描かれていません")).toBeVisible()
+  await pretend(page, (b) => {
+    const seen = { saved: 0, quit: 0 }
+    Object.assign(window, { seen })
+    const { write } = b
+    b.write = async (project, path, content) => {
+      if (path === ".studio/hand.json") seen.saved = JSON.parse(String(content)).events.length
+      await write(project, path, content)
+    }
+    b.quit = async () => void seen.quit++
+  })
+  const seen = () => page.evaluate(() => (window as unknown as { seen: { saved: number; quit: number } }).seen)
+  await expect(newer(page)).toBeVisible()
+  await newer(page).click()
+  await page.getByRole("alertdialog").getByRole("button", { name: "あとで" }).click()
+  await expect(page.getByRole("alertdialog")).toHaveCount(0)
+  await page.keyboard.press("p")
+  await drag(page, circle(0.5, 0.4, 0.08))
+  await expect(steps(page)).toContainText("2 / 2 手")
+  await newer(page).click()
+  await page.getByRole("button", { name: "更新して開き直す" }).click()
+  await expect(page.getByText("新しいバージョンにしています")).toBeVisible()
+  // Nothing can begin that would be cut off, and the app must not end when only half of it may be new.
+  await page.keyboard.press("Control+n")
+  await page.keyboard.press("Control+q")
+  await page.waitForTimeout(300)
+  await expect(page.getByLabel("どんな絵にしますか？")).toHaveCount(0)
+  expect(await seen()).toEqual({ saved: 2, quit: 0 })
+})
+
+test("closing the window while the drawing is saved for a newer version does not end the app", async ({ page }) => {
+  await page.goto("/?update&pace=8")
+  await page.getByRole("button", { name: "新しい絵を描く" }).click()
+  await page.getByRole("button", { name: "白紙から自分で描く" }).click()
+  await expect(page.getByText("まだ描かれていません")).toBeVisible()
+  await expect(newer(page)).toBeVisible()
+  await page.keyboard.press("p")
+  await drag(page, circle(0.5, 0.4, 0.08))
+  await pretend(page, (b) => {
+    const { write } = b
+    const seen = { quit: 0 }
+    Object.assign(window, { seen })
+    const slow = new Promise((r) => setTimeout(r, 5500))
+    b.write = async (...args) => {
+      await slow
+      await write(...args)
+    }
+    b.quit = async () => void seen.quit++
+  })
+  await newer(page).click()
+  await page.getByRole("button", { name: "更新して開き直す" }).click()
+  await expect(page.getByText("作品を保存しています")).toBeVisible()
+  await page.keyboard.press("Control+q")
+  await expect(page.getByText("作品をまだ保存できていません")).toBeVisible({ timeout: 6000 })
+  // The drive has managed it after all.
+  await expect(page.getByText("新しいバージョンにしています")).toBeVisible({ timeout: 6000 })
+  await expect(page.getByText("作品をまだ保存できていません")).toHaveCount(0)
+  expect(await page.evaluate(() => (window as unknown as { seen: { quit: number } }).seen.quit)).toBe(0)
+})
+
+test("an offer gives way to a better one, and goes when it is withdrawn", async ({ page }) => {
+  await page.goto("/?update&pace=8")
+  await expect(newer(page)).toBeVisible()
+  const look = (answer: string) =>
+    page.evaluate(`Promise.all([import("/src/state/update.ts"), import("/src/lib/bridge.ts")]).then(([m, { bridge }]) => {
+      bridge.fetchUpdate = async () => ${answer}
+      return m.lookForUpdate()
+    })`)
+  await look(`{ throw { message: "つながりません", detail: null } }`)
+  await expect(newer(page)).toBeVisible()
+  await look(`"9.0.1"`)
+  await newer(page).click()
+  await expect(page.getByRole("alertdialog")).toContainText("バージョン 9.0.1 に更新できます")
+  await page.getByRole("button", { name: "あとで" }).click()
+  await look("null")
+  await expect(newer(page)).toHaveCount(0)
+})
+
+test("words for a new drawing are not lost without notice", async ({ page }) => {
+  await page.goto("/?update&pace=8")
+  await page.getByRole("button", { name: "新しい絵を描く" }).click()
+  await newer(page).click()
+  const question = page.getByRole("alertdialog")
+  await expect(question).not.toContainText("書きかけた内容")
+  await question.getByRole("button", { name: "あとで" }).click()
+  await page.getByLabel("どんな絵にしますか？").fill("雨上がりの道")
+  await newer(page).click()
+  await expect(question).toContainText("「新しい絵」に書きかけた内容は消えます。")
+})
+
+test("a newer version does not stop the artist unasked, and the work can go on afterwards", async ({ page }) => {
+  await page.goto("/?update=broken&pace=1")
+  await expect(newer(page)).toBeVisible()
+  await beginRoughs(page)
+  await expect(halt(page)).toBeVisible()
+  await newer(page).click()
+  const question = page.getByRole("alertdialog")
+  await expect(question).toContainText("描き手がまだ描いています")
+  await question.getByRole("button", { name: "あとで" }).click()
+  await expect(halt(page)).toBeVisible()
+  await newer(page).click()
+  await question.getByRole("button", { name: "止めて更新" }).click()
+  await expect(page.getByText("更新できませんでした")).toBeVisible()
+  await expect(page.getByText("新しいバージョンにしています")).toHaveCount(0)
+  await expect(newer(page)).toBeVisible()
+  await page.getByRole("button", { name: /^雨上がりの道で.* を開く$/ }).click()
+  await page.getByRole("button", { name: "続きを描いてもらう" }).click()
+  await expect(halt(page)).toBeVisible()
+})
+
+test("without a connection only those who ask for a newer version hear about it", async ({ page }) => {
+  await page.goto("/?offline&pace=6")
+  await expect(page.getByRole("button", { name: "新しい絵を描く" })).toBeVisible()
+  await page.waitForTimeout(500)
+  await expect(page.getByText("確かめられませんでした")).toHaveCount(0)
+  await openGeneral(page)
+  await expect(page.getByRole("status").filter({ hasText: "新しいバージョンがあるか確かめられませんでした" })).toBeVisible()
+  await pretend(page, (b) => {
+    b.fetchUpdate = async () => null
+  })
+  await page.getByRole("button", { name: "確かめる", exact: true }).click()
+  await expect(page.getByText(/^最新のバージョンです/)).toBeVisible()
+})
+
+test("nobody looks for newer versions when the person does not want it", async ({ page }) => {
+  await page.goto("/?pace=6")
+  await openGeneral(page)
+  await expect(page.getByText(/^最新のバージョンです/)).toBeVisible()
+  await pretend(page, (b) => {
+    Object.assign(window, { looks: 0 })
+    b.fetchUpdate = async () => {
+      ;(window as unknown as { looks: number }).looks++
+      return null
+    }
+  })
+  const start = () => page.evaluate(`import("/src/state/update.ts").then((m) => m.watchForUpdates())`)
+  const looks = () => page.evaluate(() => (window as unknown as { looks: number }).looks)
+  const automatic = page.getByRole("switch", { name: "新しいバージョンを自動でダウンロードする" })
+  await automatic.click()
+  await expect(automatic).not.toBeChecked()
+  await start()
+  expect(await looks()).toBe(0)
+  await automatic.click()
+  await expect.poll(looks).toBe(1)
+})
+
+test("a new version introduces itself once", async ({ page }) => {
+  await page.goto("/")
+  const greeting = page.getByText(/^バージョン .* になりました$/)
+  await expect(page.getByRole("button", { name: "新しい絵を描く" })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("version"))).not.toBeNull()
+  await expect(greeting).toHaveCount(0)
+  await page.evaluate(() => localStorage.setItem("version", "0.0.1"))
+  await page.reload()
+  await expect(greeting).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole("button", { name: "新しい絵を描く" })).toBeVisible()
+  await page.waitForTimeout(500)
+  await expect(greeting).toHaveCount(0)
+})

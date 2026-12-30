@@ -64,6 +64,7 @@ const settings: Settings = {
   taste: ["肌に余分な影や血色を足さない"],
   theme: query.get("theme") ?? "dark",
   welcomed: !query.has("welcome"),
+  updates: true,
 }
 
 export function previewBridge(): Bridge {
@@ -288,6 +289,23 @@ export function previewBridge(): Bridge {
     attention: async () => {},
     onClose: async () => () => {},
     quit: async () => {},
+    fetchUpdate: async (on) => {
+      await wait(400 / pace)
+      if (query.has("offline")) throw { message: "新しいバージョンがあるか確かめられませんでした。ネットの接続を確かめて、もう一度お試しください", detail: "error sending request" }
+      if (!query.has("update")) return null
+      on({ type: "found", version: "9.0.0" })
+      for (let percent = 1; percent <= 100; percent++) {
+        await wait(20 / pace)
+        on({ type: "progress", percent })
+      }
+      return "9.0.0"
+    },
+    applyUpdate: async () => {
+      await wait(1200 / pace)
+      if (query.get("update") === "broken") throw { message: "ダウンロードページから新しいバージョンを入れ直してください。作品と設定はそのまま残ります。", detail: "Read-only file system" }
+      // The real app starts anew now.
+      await new Promise(() => {})
+    },
     onMenu: async () => () => {},
     onPen: async () => () => {},
     onImage: async (on) => {

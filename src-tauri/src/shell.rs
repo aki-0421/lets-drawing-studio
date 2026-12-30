@@ -52,7 +52,7 @@ fn given_back(vars: impl IntoIterator<Item = (OsString, OsString)>, root: &Path)
 }
 
 /// A program with the surroundings it would have without this app.
-fn outside(program: impl AsRef<OsStr>) -> Command {
+pub fn outside(program: impl AsRef<OsStr>) -> Command {
     let mut command = Command::new(program);
     for (name, value) in BORROWED.iter() {
         match value {

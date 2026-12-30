@@ -10,6 +10,8 @@ use tauri::{
     menu::{AboutMetadata, Menu, MenuBuilder, MenuItemBuilder, PredefinedMenuItem, SubmenuBuilder},
 };
 
+const UPDATE: &str = "新しいバージョンを確かめる…";
+
 pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let item = |id: &str, label: &str, key: Option<&str>| {
         let builder = MenuItemBuilder::with_id(id, label);
@@ -24,6 +26,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
         let about = AboutMetadata { name: Some(name.into()), copyright: Some("© 2026 aki-0421, MPL-2.0".into()), ..Default::default() };
         let own = SubmenuBuilder::new(app, name)
             .item(&PredefinedMenuItem::about(app, Some(&format!("{name} について")), Some(about))?)
+            .item(&item("update", UPDATE, None)?)
             .separator()
             .item(&item("settings", "設定…", Some("CmdOrCtrl+,"))?)
             .separator()
@@ -72,11 +75,13 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
         .item(&PredefinedMenuItem::minimize(app, Some("しまう"))?)
         .item(&PredefinedMenuItem::close_window(app, Some("閉じる"))?)
         .build()?;
-    let help = SubmenuBuilder::new(app, "ヘルプ")
+    let mut help = SubmenuBuilder::new(app, "ヘルプ")
         .item(&item("help", "使い方と困ったとき", None)?)
-        .item(&item("shortcuts", "ショートカット一覧", None)?)
-        .build()?;
-    menu.item(&file.build()?).item(&edit).item(&view).item(&window).item(&help).build()
+        .item(&item("shortcuts", "ショートカット一覧", None)?);
+    if !cfg!(target_os = "macos") {
+        help = help.separator().item(&item("update", UPDATE, None)?);
+    }
+    menu.item(&file.build()?).item(&edit).item(&view).item(&window).item(&help.build()?).build()
 }
 
 pub fn forward<R: Runtime>(app: &AppHandle<R>, id: &str) {

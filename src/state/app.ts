@@ -37,7 +37,7 @@ export const useApp = create<AppState>(() => ({
   loaded: false,
   screen: "home",
   settings: {
-    agents: [], images: [], agent: "", image: "", library: "", skill: null, taste: [], theme: "dark", welcomed: true,
+    agents: [], images: [], agent: "", image: "", library: "", skill: null, taste: [], theme: "dark", welcomed: true, updates: true,
   },
   report: null,
   checking: false,
